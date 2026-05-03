@@ -1,0 +1,996 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>NairaSwift — Fast. Safe. Nigerian.</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --green:#0a7c3e;--green-d:#065c2d;--green-l:#e6f7ed;--green-m:#27ae60;
+  --gold:#d4a017;--gold-l:#fff8e1;--gold-d:#a37800;
+  --dark:#0d1f14;--dark2:#132a1c;
+  --text:#1a2e22;--muted:#5a7a65;--light:#f5fbf7;
+  --white:#ffffff;--border:#c8e6d4;
+  --r:14px;--r-sm:8px;--r-lg:22px;
+  --sh:0 4px 24px rgba(10,124,62,.10);
+  --sh-lg:0 12px 48px rgba(10,124,62,.18);
+}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--light);color:var(--text);min-height:100vh;overflow-x:hidden}
+h1,h2,h3,h4,h5{font-family:'Syne',sans-serif}
+
+.page{display:none;min-height:100vh;flex-direction:column;animation:fadeIn .3s ease}
+.page.active{display:flex}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+/* NAV */
+nav{background:var(--dark);padding:0 5%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:200;border-bottom:2px solid var(--green);min-height:64px}
+.logo{font-family:'Syne',sans-serif;font-weight:800;font-size:1.4rem;color:var(--white);cursor:pointer;padding:.875rem 0;white-space:nowrap}
+.logo span{color:var(--gold)}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{color:#a8c8b0;font-size:.85rem;font-weight:500;text-decoration:none;cursor:pointer;transition:color .2s;white-space:nowrap}
+.nav-links a:hover,.nav-links a.anav{color:var(--white)}
+.nav-cta{background:var(--green);color:var(--white)!important;padding:.45rem 1.1rem!important;border-radius:50px;font-weight:600!important}
+.nav-cta:hover{background:var(--green-m)!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:8px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:2px;background:var(--white);border-radius:2px;transition:all .3s}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.hamburger.open span:nth-child(2){opacity:0}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mob-menu{display:none;position:fixed;top:64px;left:0;right:0;background:var(--dark2);z-index:199;border-bottom:2px solid var(--green);flex-direction:column;padding:1rem 5%}
+.mob-menu.open{display:flex}
+.mob-menu a{color:#a8c8b0;font-size:.95rem;font-weight:500;text-decoration:none;cursor:pointer;padding:.7rem 0;border-bottom:1px solid #1e3a28;display:block}
+.mob-menu a:last-child{border:none}
+.mob-menu a:hover{color:var(--white)}
+
+/* BACK BAR */
+.back-bar{background:var(--white);border-bottom:1.5px solid var(--border);padding:.55rem 5%;display:flex;align-items:center;gap:.75rem;position:sticky;top:64px;z-index:150}
+.bk-btn{display:inline-flex;align-items:center;gap:6px;background:var(--green-l);border:1.5px solid var(--border);color:var(--green);font-family:'DM Sans',sans-serif;font-weight:600;font-size:.82rem;padding:.38rem .9rem;border-radius:50px;cursor:pointer;transition:all .2s}
+.bk-btn:hover{background:var(--green);color:var(--white);border-color:var(--green)}
+.bk-btn:active{transform:scale(.96)}
+.bk-title{font-family:'Syne',sans-serif;font-weight:700;font-size:.9rem;color:var(--text)}
+.bk-crumb{font-size:.75rem;color:var(--muted);margin-left:auto}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:.65rem 1.5rem;border-radius:50px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;border:none;transition:all .2s;text-decoration:none;white-space:nowrap}
+.btn:active{transform:scale(.96)}
+.btn-primary{background:var(--green);color:var(--white)}
+.btn-primary:hover{background:var(--green-d);box-shadow:0 6px 20px rgba(10,124,62,.35)}
+.btn-outline{background:transparent;color:var(--green);border:2px solid var(--green)}
+.btn-outline:hover{background:var(--green-l)}
+.btn-gold{background:var(--gold);color:var(--dark)}
+.btn-gold:hover{background:var(--gold-d);color:var(--white)}
+.btn-dark{background:var(--dark);color:var(--white)}
+.btn-dark:hover{background:var(--dark2)}
+.btn-lg{padding:.875rem 2.1rem;font-size:1rem}
+.btn-sm{padding:.38rem .9rem;font-size:.8rem}
+.btn-full{width:100%}
+
+/* CARD */
+.card{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:1.35rem;box-shadow:var(--sh);transition:all .25s}
+.card-hov:hover{box-shadow:var(--sh-lg);transform:translateY(-3px);border-color:var(--green)}
+
+/* FORM */
+.fg{margin-bottom:1rem}
+.fl{display:block;font-size:.82rem;font-weight:600;color:var(--text);margin-bottom:5px}
+.fi,.fsel{width:100%;padding:.65rem .9rem;border:1.5px solid var(--border);border-radius:var(--r-sm);font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--text);background:var(--white);outline:none;transition:border-color .2s;-webkit-appearance:none;appearance:none}
+.fi:focus,.fsel:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(10,124,62,.12)}
+.fsel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%235a7a65' stroke-width='2' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center;padding-right:34px}
+
+/* PILLS */
+.pg{display:flex;gap:7px;flex-wrap:wrap}
+.pill{padding:6px 14px;border-radius:50px;border:1.5px solid var(--border);font-size:.8rem;font-weight:600;cursor:pointer;transition:all .2s;background:var(--white);color:var(--muted);font-family:'DM Sans',sans-serif}
+.pill:hover{border-color:var(--green);color:var(--green)}
+.pill.active{border-color:var(--green);background:var(--green-l);color:var(--green)}
+.pill:active{transform:scale(.95)}
+
+/* AMT GRID */
+.ag{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin-bottom:.7rem}
+.ab{padding:9px 4px;border-radius:var(--r-sm);border:1.5px solid var(--border);font-size:.8rem;font-weight:600;cursor:pointer;background:var(--white);color:var(--text);text-align:center;transition:all .2s;font-family:'DM Sans',sans-serif}
+.ab:hover,.ab.active{border-color:var(--green);background:var(--green-l);color:var(--green)}
+.ab:active{transform:scale(.94)}
+
+/* HERO */
+.hero{background:var(--dark);color:var(--white);padding:3.5rem 5%;display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;align-items:center;overflow:hidden;position:relative}
+.hero::before{content:'';position:absolute;right:-80px;top:-80px;width:380px;height:380px;background:radial-gradient(circle,rgba(10,124,62,.35) 0%,transparent 70%);pointer-events:none}
+.htag{display:inline-flex;align-items:center;gap:8px;background:rgba(39,174,96,.2);border:1px solid rgba(39,174,96,.4);border-radius:50px;padding:5px 13px;font-size:.75rem;font-weight:600;color:#6fcf97;margin-bottom:1.1rem}
+.htag::before{content:'';width:7px;height:7px;border-radius:50%;background:#27ae60;animation:blink 1.4s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+.hero h1{font-size:clamp(2rem,4vw,3.2rem);font-weight:800;line-height:1.1;letter-spacing:-1px;margin-bottom:1rem}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:1rem;color:#a8c8b0;line-height:1.7;margin-bottom:1.5rem;max-width:440px}
+.hbtns{display:flex;gap:.7rem;flex-wrap:wrap}
+.hstats{display:flex;gap:1.5rem;margin-top:1.75rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
+.hsv{font-family:'Syne',sans-serif;font-weight:700;font-size:1.25rem;color:var(--white)}
+.hsl{font-size:.72rem;color:#6a9a78;margin-top:2px}
+
+/* PHONE */
+.pf{background:var(--dark2);border:2px solid #1e3a28;border-radius:26px;padding:1.1rem;max-width:265px;margin:0 auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.phdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:.875rem}
+.pbal{text-align:center;margin-bottom:1.1rem}
+.pbll{font-size:.68rem;color:#6a9a78;margin-bottom:3px}
+.pbla{font-family:'Syne',sans-serif;font-size:1.65rem;font-weight:700;color:var(--white)}
+.pgr{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:.875rem}
+.pac{background:#1e3a28;border-radius:9px;padding:.65rem;text-align:center;cursor:pointer;transition:background .2s}
+.pac:hover{background:var(--green-m)}.pac:active{transform:scale(.94)}
+.paic{font-size:1rem;margin-bottom:3px}.palb{font-size:.62rem;color:#a8c8b0;font-weight:500}
+.prc{background:#1e3a28;border-radius:9px;padding:.75rem}
+.prt{font-size:.62rem;color:#6a9a78;margin-bottom:5px;font-weight:600;letter-spacing:.5px}
+.ptx{display:flex;justify-content:space-between;margin-bottom:4px}
+.ptn{font-size:.68rem;color:#a8c8b0}.pta{font-size:.68rem;font-weight:600}
+.tp{color:#27ae60}.tn{color:#e74c3c}
+
+/* SECTION */
+section{padding:3rem 5%}
+.stag{display:inline-block;background:var(--green-l);color:var(--green);font-size:.7rem;font-weight:700;letter-spacing:1px;padding:3px 11px;border-radius:50px;margin-bottom:.55rem;text-transform:uppercase}
+.stit{font-size:clamp(1.5rem,3vw,2.2rem);font-weight:800;letter-spacing:-.5px;margin-bottom:.55rem;color:var(--dark)}
+.ssub{color:var(--muted);font-size:.95rem;line-height:1.7;max-width:500px}
+
+/* SERVICES */
+.svcg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1.1rem;margin-top:1.75rem}
+.svcc{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:1.35rem;cursor:pointer;transition:all .25s;position:relative;overflow:hidden}
+.svcc::after{content:'→';position:absolute;right:1rem;bottom:1rem;color:var(--border);transition:all .25s;font-size:.95rem}
+.svcc:hover{box-shadow:var(--sh-lg);transform:translateY(-4px);border-color:var(--green)}
+.svcc:hover::after{color:var(--green)}
+.svcc:active{transform:scale(.97)}
+.svci{width:46px;height:46px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:.875rem}
+.svci.g{background:var(--green-l)}.svci.o{background:var(--gold-l)}
+.svcc h3{font-size:.95rem;font-weight:700;margin-bottom:.35rem;color:var(--dark)}
+.svcc p{font-size:.78rem;color:var(--muted);line-height:1.6;padding-right:.5rem}
+
+/* WHY */
+.whyg{display:grid;grid-template-columns:1fr 1fr;gap:2.25rem;align-items:center}
+.whyi{display:flex;flex-direction:column;gap:1rem}
+.witem{display:flex;gap:.8rem;align-items:flex-start}
+.wico{width:40px;height:40px;min-width:40px;border-radius:11px;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:1.1rem}
+.wtxt h4{font-size:.9rem;font-weight:700;margin-bottom:3px;color:var(--dark)}
+.wtxt p{font-size:.78rem;color:var(--muted);line-height:1.6}
+.wvis{background:var(--dark);border-radius:var(--r-lg);padding:1.5rem;color:var(--white)}
+.wvt{font-family:'Syne',sans-serif;font-size:.95rem;font-weight:700;margin-bottom:1.1rem;color:#a8c8b0}
+.br{margin-bottom:.8rem}
+.brl{display:flex;justify-content:space-between;font-size:.72rem;margin-bottom:4px}
+.brl span:first-child{color:#a8c8b0}.brl span:last-child{color:var(--white);font-weight:600}
+.brt{background:#1e3a28;border-radius:50px;height:6px;overflow:hidden}
+.brf{border-radius:50px;height:100%;background:linear-gradient(90deg,var(--green-m),var(--gold))}
+
+/* TESTIMONIALS */
+.tbg{background:var(--dark);color:var(--white)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.1rem;margin-top:1.75rem}
+.tcard{background:#1a3024;border:1px solid #1e3a28;border-radius:var(--r);padding:1.25rem}
+.tstar{color:var(--gold);font-size:.82rem;margin-bottom:.55rem}
+.ttxt{font-size:.82rem;color:#a8c8b0;line-height:1.7;margin-bottom:.8rem;font-style:italic}
+.taut{display:flex;align-items:center;gap:9px}
+.tav{width:32px;height:32px;border-radius:50%;background:var(--green);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.75rem;color:var(--white)}
+.tname{font-size:.8rem;font-weight:600;color:var(--white)}
+.tloc{font-size:.7rem;color:#6a9a78}
+
+/* CTA */
+.ctab{background:linear-gradient(135deg,var(--green-d),var(--green),var(--green-m));color:var(--white);text-align:center;padding:3rem 5%}
+.ctab h2{font-size:clamp(1.4rem,3vw,2rem);font-weight:800;margin-bottom:.8rem}
+.ctab p{color:rgba(255,255,255,.8);margin-bottom:1.5rem;font-size:.95rem}
+.ctab-btns{display:flex;justify-content:center;gap:.8rem;flex-wrap:wrap}
+
+/* FOOTER */
+footer{background:var(--dark);color:#6a9a78;padding:1.75rem 5%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.875rem;border-top:1px solid #1e3a28}
+footer .logo{font-size:1.1rem;padding:0}
+.flinks{display:flex;gap:1.1rem;flex-wrap:wrap}
+.flinks a{font-size:.75rem;color:#6a9a78;cursor:pointer;text-decoration:none;transition:color .2s}
+.flinks a:hover{color:var(--white)}
+.fcopy{font-size:.72rem}
+
+/* PAGE HERO */
+.phero{background:var(--dark);color:var(--white);padding:2.25rem 5%;text-align:center}
+.phero h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:800;margin-bottom:.55rem}
+.phero p{color:#a8c8b0;font-size:.95rem;max-width:480px;margin:0 auto}
+
+/* INNER */
+.inner{padding:1.75rem 5% 2.5rem}
+.tcol{display:grid;grid-template-columns:1.2fr 1fr;gap:1.75rem;align-items:start}
+.fcard{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:1.6rem;box-shadow:var(--sh)}
+.ftit{font-family:'Syne',sans-serif;font-size:1.05rem;font-weight:700;margin-bottom:1.1rem;color:var(--dark)}
+
+/* RECENT TX */
+.rtl{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:1.1rem}
+.rttit{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:.875rem;color:var(--dark)}
+.rti{display:flex;justify-content:space-between;align-items:center;padding:.55rem 0;border-bottom:1px solid var(--border);cursor:pointer;transition:all .15s}
+.rti:last-child{border:none}
+.rti:hover{background:var(--green-l);margin:0 -.4rem;padding:.55rem .4rem;border-radius:8px}
+.rtlf{display:flex;align-items:center;gap:9px}
+.rtico{width:32px;height:32px;border-radius:8px;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:.9rem;min-width:32px}
+.rtn{font-size:.78rem;font-weight:600;color:var(--dark)}
+.rtd{font-size:.7rem;color:var(--muted)}
+.rta{font-size:.82rem;font-weight:700;color:var(--green)}
+
+/* DATA PLANS */
+.plg{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.875rem;margin-top:1.1rem}
+.plc{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:1.25rem;text-align:center;cursor:pointer;transition:all .25s;position:relative}
+.plc:hover,.plc.sel{border-color:var(--green);box-shadow:var(--sh-lg);transform:translateY(-3px)}
+.plc.sel{background:var(--green-l)}
+.plbdg{position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:var(--gold);color:var(--dark);font-size:.65rem;font-weight:700;padding:2px 10px;border-radius:50px;white-space:nowrap}
+.plsz{font-family:'Syne',sans-serif;font-size:1.5rem;font-weight:800;color:var(--dark);margin-bottom:3px}
+.plval{font-size:.72rem;color:var(--muted);margin-bottom:.8rem}
+.plprice{font-size:1.1rem;font-weight:700;color:var(--green);margin-bottom:.8rem}
+.plperks{list-style:none;text-align:left;margin-bottom:.875rem}
+.plperks li{font-size:.72rem;color:var(--muted);padding:2px 0;display:flex;align-items:center;gap:4px}
+.plperks li::before{content:'✓';color:var(--green);font-weight:700}
+
+/* BILLS */
+.bcats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:.8rem;margin-bottom:1.75rem}
+.bcat{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:.9rem;text-align:center;cursor:pointer;transition:all .25s}
+.bcat:hover,.bcat.active{border-color:var(--green);background:var(--green-l)}
+.bcat:active{transform:scale(.96)}
+.bcati{font-size:1.5rem;margin-bottom:.35rem}
+.bcatn{font-size:.75rem;font-weight:600;color:var(--dark)}
+
+/* SAVINGS */
+.savg{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem}
+.sovo{background:var(--dark);border-radius:var(--r-lg);padding:1.6rem;color:var(--white)}
+.sbal{text-align:center;margin-bottom:1.35rem}
+.sbll{font-size:.72rem;color:#6a9a78;margin-bottom:4px}
+.sbla{font-family:'Syne',sans-serif;font-size:2rem;font-weight:800;color:var(--white)}
+.sbgr{color:#27ae60;font-size:.75rem;margin-top:3px}
+.ssgrid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.sst{background:#1e3a28;border-radius:10px;padding:.8rem}
+.sstv{font-family:'Syne',sans-serif;font-size:1.1rem;font-weight:700;color:var(--white)}
+.sstl{font-size:.68rem;color:#6a9a78;margin-top:2px}
+.pll{display:flex;flex-direction:column;gap:.8rem}
+.spl{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:1rem;display:flex;align-items:center;gap:.8rem;cursor:pointer;transition:all .25s}
+.spl:hover{border-color:var(--green);box-shadow:var(--sh)}
+.spl:active{transform:scale(.97)}
+.spico{width:40px;height:40px;min-width:40px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:1.15rem}
+.spnm{font-size:.875rem;font-weight:700;color:var(--dark);margin-bottom:2px}
+.spds{font-size:.72rem;color:var(--muted)}
+.sprt{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;color:var(--green);white-space:nowrap;text-align:right}
+.sprll{font-size:.62rem;color:var(--muted);text-align:right}
+
+/* LOANS */
+.lstats{display:grid;grid-template-columns:repeat(3,1fr);gap:.875rem;margin-bottom:1.75rem}
+.lsc{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:1.25rem;text-align:center}
+.lsv{font-family:'Syne',sans-serif;font-size:1.65rem;font-weight:800;color:var(--green);margin-bottom:3px}
+.lsl{font-size:.78rem;color:var(--muted)}
+.lcalc{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:1.6rem;box-shadow:var(--sh)}
+.lctit{font-family:'Syne',sans-serif;font-size:1rem;font-weight:700;margin-bottom:1.1rem;color:var(--dark)}
+.slg{margin-bottom:1.1rem}
+.sll{display:flex;justify-content:space-between;margin-bottom:6px;align-items:center}
+.sll span{font-size:.78rem;color:var(--muted)}
+.sll strong{font-size:.88rem;color:var(--dark)}
+input[type=range]{width:100%;-webkit-appearance:none;height:5px;border-radius:50px;background:var(--border);outline:none;cursor:pointer}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:var(--green);cursor:pointer;box-shadow:0 2px 8px rgba(10,124,62,.3)}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--green);cursor:pointer;border:none}
+.lres{background:var(--green-l);border-radius:var(--r-sm);padding:1rem;margin-top:1.1rem;display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+.lri{text-align:center}
+.lrv{font-family:'Syne',sans-serif;font-size:1.15rem;font-weight:700;color:var(--green)}
+.lrl{font-size:.68rem;color:var(--muted);margin-top:2px}
+.ltypes{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.875rem;margin-top:1.5rem}
+.ltc{background:var(--white);border-radius:var(--r);border:1.5px solid var(--border);padding:1.25rem;cursor:pointer;transition:all .25s}
+.ltc:hover{border-color:var(--green);box-shadow:var(--sh);transform:translateY(-2px)}
+.ltc:active{transform:scale(.97)}
+.ltci{font-size:1.6rem;margin-bottom:.55rem}
+.ltcn{font-family:'Syne',sans-serif;font-size:.9rem;font-weight:700;margin-bottom:.35rem;color:var(--dark)}
+.ltcd{font-size:.75rem;color:var(--muted);margin-bottom:.65rem;line-height:1.6}
+.ltcr{font-size:.75rem;color:var(--green);font-weight:600}
+
+/* BADGE */
+.bdg{display:inline-block;padding:3px 9px;border-radius:50px;font-size:.68rem;font-weight:700}
+.bdg-g{background:var(--green-l);color:var(--green)}
+.bdg-o{background:var(--gold-l);color:var(--gold-d)}
+
+/* INFO BOX */
+.ib{border-radius:var(--r-sm);padding:.8rem;font-size:.8rem;margin-bottom:1rem}
+.ib-g{background:var(--green-l);color:var(--green)}
+.ib-o{background:var(--gold-l);color:var(--gold-d)}
+.ib-d{background:var(--dark2);color:#a8c8b0}
+
+/* SUCCESS OVERLAY */
+.sov{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:500;align-items:center;justify-content:center;padding:1rem}
+.sov.open{display:flex;animation:fadeIn .25s ease}
+.sbox{background:var(--white);border-radius:var(--r-lg);padding:2.25rem;text-align:center;max-width:360px;width:100%}
+.sico{font-size:3.2rem;margin-bottom:.75rem}
+.stitle{font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:800;color:var(--dark);margin-bottom:.45rem}
+.smsg{font-size:.875rem;color:var(--muted);margin-bottom:1.35rem;line-height:1.6}
+
+/* TOAST */
+.toast{position:fixed;bottom:1.25rem;right:1.25rem;background:var(--dark);color:var(--white);padding:.8rem 1.25rem;border-radius:var(--r-sm);border-left:4px solid var(--green);font-size:.85rem;box-shadow:var(--sh-lg);transform:translateY(100px);opacity:0;transition:all .35s;z-index:999;max-width:290px;pointer-events:none}
+.toast.show{transform:translateY(0);opacity:1}
+
+/* UTILS */
+.mt1{margin-top:.8rem}.mt2{margin-top:1.35rem}.mt3{margin-top:1.75rem}
+.mb1{margin-bottom:.8rem}.mb2{margin-bottom:1.35rem}
+.dcard{background:var(--dark);border:none;color:var(--white)}
+.frow{display:flex;align-items:center;gap:.875rem;flex-wrap:wrap}
+.fbetween{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.875rem}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .pf{display:none}
+  .whyg,.tcol,.savg{grid-template-columns:1fr}
+  .lstats{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .hero{padding:2.25rem 4%}
+  .hstats{gap:1.1rem}
+  .lstats{grid-template-columns:1fr 1fr}
+  .lres{grid-template-columns:1fr 1fr}
+  .inner{padding:1.1rem 4% 2rem}
+  section{padding:2.25rem 4%}
+  .bcats{grid-template-columns:repeat(3,1fr)}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo" onclick="go('home')">Naira<span>Swift</span></div>
+  <div class="nav-links">
+    <a onclick="go('home')" id="nl-home" class="anav">Home</a>
+    <a onclick="go('airtime')" id="nl-airtime">Airtime</a>
+    <a onclick="go('data')" id="nl-data">Data</a>
+    <a onclick="go('bills')" id="nl-bills">Pay Bills</a>
+    <a onclick="go('savings')" id="nl-savings">Savings</a>
+    <a onclick="go('loans')" id="nl-loans">Loans</a>
+    <a onclick="go('airtime')" class="nav-cta">Get Started</a>
+  </div>
+  <button class="hamburger" id="hbg" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mob-menu" id="mobmenu">
+  <a onclick="go('home');cm()">🏠 &nbsp;Home</a>
+  <a onclick="go('airtime');cm()">📱 &nbsp;Buy Airtime</a>
+  <a onclick="go('data');cm()">📶 &nbsp;Buy Data</a>
+  <a onclick="go('bills');cm()">🧾 &nbsp;Pay Bills</a>
+  <a onclick="go('savings');cm()">🏦 &nbsp;Savings</a>
+  <a onclick="go('loans');cm()">💰 &nbsp;Loans</a>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="sov" id="sov" onclick="cs()">
+  <div class="sbox" onclick="event.stopPropagation()">
+    <div class="sico" id="sico">✅</div>
+    <div class="stitle" id="stitle">Done!</div>
+    <div class="smsg" id="smsg">Transaction complete.</div>
+    <button class="btn btn-primary btn-full" onclick="cs()">Done — Close</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="tst"></div>
+
+<!-- ═══════════ HOME ═══════════ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div>
+      <div class="htag">🇳🇬 &nbsp;#1 Fintech For Nigerians</div>
+      <h1>Your Money.<br/>Your <span>Speed</span>.<br/>Your Nigeria.</h1>
+      <p>Buy airtime, data, pay any bill, save smart and access instant loans — one app built for every Nigerian.</p>
+      <div class="hbtns">
+        <button class="btn btn-primary btn-lg" onclick="go('airtime')">Start Now — Free</button>
+        <button class="btn btn-outline btn-lg" style="color:#6fcf97;border-color:#6fcf97" onclick="go('savings')">Explore Savings</button>
+      </div>
+      <div class="hstats">
+        <div><div class="hsv">2M+</div><div class="hsl">Active Users</div></div>
+        <div><div class="hsv">₦50B+</div><div class="hsl">Transactions</div></div>
+        <div><div class="hsv">99.9%</div><div class="hsl">Uptime</div></div>
+        <div><div class="hsv">4.8★</div><div class="hsl">App Rating</div></div>
+      </div>
+    </div>
+    <div>
+      <div class="pf">
+        <div class="phdr">
+          <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:.78rem;color:#6fcf97">NairaSwift</span>
+          <span style="font-size:.68rem;color:#6a9a78">12:45 PM</span>
+        </div>
+        <div class="pbal">
+          <div class="pbll">WALLET BALANCE</div>
+          <div class="pbla">₦84,250.00</div>
+          <div style="font-size:.68rem;color:#27ae60;margin-top:3px">↑ 12% this month</div>
+        </div>
+        <div class="pgr">
+          <div class="pac" onclick="go('airtime')"><div class="paic">📱</div><div class="palb">Airtime</div></div>
+          <div class="pac" onclick="go('data')"><div class="paic">📶</div><div class="palb">Data</div></div>
+          <div class="pac" onclick="go('bills')"><div class="paic">🧾</div><div class="palb">Bills</div></div>
+          <div class="pac" onclick="go('savings')"><div class="paic">🏦</div><div class="palb">Savings</div></div>
+        </div>
+        <div class="prc">
+          <div class="prt">RECENT</div>
+          <div class="ptx"><span class="ptn">MTN Airtime</span><span class="pta tn">-₦500</span></div>
+          <div class="ptx"><span class="ptn">Salary Credit</span><span class="pta tp">+₦150k</span></div>
+          <div class="ptx"><span class="ptn">DSTV Compact</span><span class="pta tn">-₦5,300</span></div>
+          <div class="ptx" style="margin:0"><span class="ptn">Savings Interest</span><span class="pta tp">+₦1,240</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section>
+    <div class="fbetween mb2">
+      <div>
+        <div class="stag">What We Offer</div>
+        <div class="stit">Everything You Need,<br/>All In One Place</div>
+      </div>
+      <p class="ssub" style="max-width:300px">From topping up to settling EKEDC — NairaSwift handles it instantly.</p>
+    </div>
+    <div class="svcg">
+      <div class="svcc" onclick="go('airtime')"><div class="svci g">📱</div><h3>Buy Airtime</h3><p>Instant recharge for MTN, Airtel, Glo and 9mobile with 3% cashback.</p></div>
+      <div class="svcc" onclick="go('data')"><div class="svci g">📶</div><h3>Buy Data</h3><p>Affordable data bundles for all networks. Stream without limits.</p></div>
+      <div class="svcc" onclick="go('bills')"><div class="svci o">🧾</div><h3>Pay Bills</h3><p>PHCN, DSTV, WAEC, school fees — any bill in under 30 seconds.</p></div>
+      <div class="svcc" onclick="go('savings')"><div class="svci o">🏦</div><h3>Smart Savings</h3><p>Earn up to 16% p.a. Flexible or fixed plans. Ajo savings too.</p></div>
+      <div class="svcc" onclick="go('loans')"><div class="svci g">💰</div><h3>Quick Loans</h3><p>Up to ₦5,000,000 in under 5 minutes. No collateral needed.</p></div>
+      <div class="svcc" onclick="go('bills')"><div class="svci o">🎓</div><h3>Education &amp; Gov't</h3><p>WAEC, JAMB, NIN, CAC, LIRS and more government fees easily.</p></div>
+    </div>
+  </section>
+
+  <section style="background:var(--white);border-top:1.5px solid var(--border);border-bottom:1.5px solid var(--border)">
+    <div class="stag">Why NairaSwift</div>
+    <div class="stit">Built For Naija,<br/>By Nigerians</div>
+    <div class="whyg mt2">
+      <div class="whyi">
+        <div class="witem"><div class="wico">⚡</div><div class="wtxt"><h4>Instant Transactions</h4><p>Every transaction completes in under 5 seconds — no loading screens ever.</p></div></div>
+        <div class="witem"><div class="wico">🔐</div><div class="wtxt"><h4>Bank-Level Security</h4><p>256-bit encryption, biometric login and real-time fraud detection.</p></div></div>
+        <div class="witem"><div class="wico">💸</div><div class="wtxt"><h4>Best Rates Guaranteed</h4><p>We price-match and beat every other VTU platform in Nigeria.</p></div></div>
+        <div class="witem"><div class="wico">🛎️</div><div class="wtxt"><h4>24/7 Nigerian Support</h4><p>Real humans who understand you in Pidgin or English, always.</p></div></div>
+      </div>
+      <div class="wvis">
+        <div class="wvt">PERFORMANCE METRICS</div>
+        <div class="br"><div class="brl"><span>Transaction Speed</span><span>4.9/5</span></div><div class="brt"><div class="brf" style="width:98%"></div></div></div>
+        <div class="br"><div class="brl"><span>Customer Satisfaction</span><span>4.8/5</span></div><div class="brt"><div class="brf" style="width:96%"></div></div></div>
+        <div class="br"><div class="brl"><span>Network Coverage</span><span>All 36 States</span></div><div class="brt"><div class="brf" style="width:100%"></div></div></div>
+        <div class="br"><div class="brl"><span>Uptime Reliability</span><span>99.9%</span></div><div class="brt"><div class="brf" style="width:99%"></div></div></div>
+        <div class="br"><div class="brl"><span>Cashback Rewards</span><span>Up to 5%</span></div><div class="brt"><div class="brf" style="width:85%"></div></div></div>
+        <div style="margin-top:1.1rem;padding-top:1rem;border-top:1px solid #1e3a28;display:flex;justify-content:space-between">
+          <div><div style="font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:#fff">₦50B+</div><div style="font-size:.68rem;color:#6a9a78">Monthly</div></div>
+          <div><div style="font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:#fff">2M+</div><div style="font-size:.68rem;color:#6a9a78">Users</div></div>
+          <div><div style="font-family:'Syne',sans-serif;font-size:1.25rem;font-weight:700;color:#fff">5yrs</div><div style="font-size:.68rem;color:#6a9a78">In Business</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tbg">
+    <div class="stag" style="background:rgba(39,174,96,.2);color:#6fcf97">Testimonials</div>
+    <div class="stit" style="color:var(--white)">Nigerians Love NairaSwift</div>
+    <div class="tgrid">
+      <div class="tcard"><div class="tstar">★★★★★</div><p class="ttxt">"I buy airtime for my whole family weekly. NairaSwift reflects in 2 seconds — fastest in Nigeria!"</p><div class="taut"><div class="tav">AO</div><div><div class="tname">Adaeze Okonkwo</div><div class="tloc">Lagos, Nigeria</div></div></div></div>
+      <div class="tcard"><div class="tstar">★★★★★</div><p class="ttxt">"Their savings plan helped me save ₦2 million in 8 months. 16% interest rate is unbeatable!"</p><div class="taut"><div class="tav">KD</div><div><div class="tname">Kola Damilola</div><div class="tloc">Abuja, FCT</div></div></div></div>
+      <div class="tcard"><div class="tstar">★★★★★</div><p class="ttxt">"Got a ₦500k loan in 4 minutes! Paid my rent on time. Customer service actually picks up."</p><div class="taut"><div class="tav">FI</div><div><div class="tname">Fatima Ibrahim</div><div class="tloc">Kano, Nigeria</div></div></div></div>
+    </div>
+  </section>
+
+  <div class="ctab">
+    <div class="stag" style="background:rgba(255,255,255,.2);color:var(--white)">Join Today</div>
+    <h2>Start In 60 Seconds.<br/>No Paperwork. No Stress.</h2>
+    <p>Create your free NairaSwift account and experience Nigerian fintech done right.</p>
+    <div class="ctab-btns">
+      <button class="btn btn-gold btn-lg" onclick="ss('🎉','Account Created!','Welcome to NairaSwift! Your wallet is ready. Start transacting instantly — zero fees for your first 30 days.')">Create Free Account</button>
+      <button class="btn btn-outline btn-lg" style="color:var(--white);border-color:rgba(255,255,255,.5)" onclick="go('loans')">Apply for a Loan</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="logo" onclick="go('home')">Naira<span>Swift</span></div>
+    <div class="flinks">
+      <a onclick="go('airtime')">Airtime</a><a onclick="go('data')">Data</a>
+      <a onclick="go('bills')">Bills</a><a onclick="go('savings')">Savings</a><a onclick="go('loans')">Loans</a>
+    </div>
+    <div class="fcopy">© 2025 NairaSwift. CBN Licensed.</div>
+  </footer>
+</div>
+
+<!-- ═══════════ AIRTIME ═══════════ -->
+<div id="page-airtime" class="page">
+  <div class="back-bar">
+    <button class="bk-btn" onclick="go('home')">← Home</button>
+    <div class="bk-title">📱 Buy Airtime</div>
+    <div class="bk-crumb">Home › Airtime</div>
+  </div>
+  <div class="phero">
+    <div class="stag" style="background:rgba(39,174,96,.2);color:#6fcf97">Airtime</div>
+    <h1>Buy Airtime Instantly</h1>
+    <p>Top up any Nigerian network in under 5 seconds. Get 3% cashback every time.</p>
+  </div>
+  <div class="inner">
+    <div class="tcol">
+      <div>
+        <div class="fcard">
+          <div class="ftit">📱 &nbsp;Airtime Top-Up</div>
+          <div class="fg">
+            <div class="fl">Select Network</div>
+            <div class="pg" id="at-nets">
+              <button class="pill active" onclick="pp(this,'at-nets')">MTN</button>
+              <button class="pill" onclick="pp(this,'at-nets')">Airtel</button>
+              <button class="pill" onclick="pp(this,'at-nets')">Glo</button>
+              <button class="pill" onclick="pp(this,'at-nets')">9mobile</button>
+            </div>
+          </div>
+          <div class="fg"><label class="fl">Phone Number</label><input class="fi" id="at-ph" type="tel" placeholder="08012345678" maxlength="11"/></div>
+          <div class="fg">
+            <div class="fl">Quick Amounts</div>
+            <div class="ag">
+              <button class="ab" onclick="sa(100,this)">₦100</button>
+              <button class="ab" onclick="sa(200,this)">₦200</button>
+              <button class="ab" onclick="sa(500,this)">₦500</button>
+              <button class="ab" onclick="sa(1000,this)">₦1,000</button>
+              <button class="ab" onclick="sa(2000,this)">₦2,000</button>
+              <button class="ab" onclick="sa(5000,this)">₦5,000</button>
+            </div>
+            <input class="fi" id="at-amt" type="number" placeholder="Or enter custom amount" oninput="ucb()"/>
+          </div>
+          <div class="ib ib-g">🎉 <strong>3% Cashback:</strong> You'll earn <strong id="at-cb">₦0.00</strong> on this purchase</div>
+          <button class="btn btn-primary btn-full" onclick="doAT()">Buy Airtime Now →</button>
+        </div>
+        <div class="card card-hov mt2">
+          <h4 style="font-size:.87rem;margin-bottom:.8rem">🎁 Network Bonuses Today</h4>
+          <div style="display:grid;gap:.55rem">
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem"><span style="color:var(--muted)">MTN</span><span class="bdg bdg-o">3% extra on ₦1,000+</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem"><span style="color:var(--muted)">Airtel</span><span class="bdg bdg-g">Double data on ₦500+</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem"><span style="color:var(--muted)">Glo</span><span class="bdg bdg-o">Weekend freebies</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:center;font-size:.8rem"><span style="color:var(--muted)">9mobile</span><span class="bdg bdg-g">Bonus on ₦200+</span></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="rtl">
+          <div class="rttit">Recent Transactions</div>
+          <div class="rti"><div class="rtlf"><div class="rtico">📱</div><div><div class="rtn">MTN — 080XXXX678</div><div class="rtd">Today, 11:23 AM</div></div></div><div class="rta">₦500</div></div>
+          <div class="rti"><div class="rtlf"><div class="rtico">📱</div><div><div class="rtn">Airtel — 070XXXX432</div><div class="rtd">Yesterday, 6:14 PM</div></div></div><div class="rta">₦1,000</div></div>
+          <div class="rti"><div class="rtlf"><div class="rtico">📱</div><div><div class="rtn">Glo — 081XXXX890</div><div class="rtd">3 days ago</div></div></div><div class="rta">₦200</div></div>
+          <div class="rti"><div class="rtlf"><div class="rtico">📱</div><div><div class="rtn">MTN — 090XXXX321</div><div class="rtd">1 week ago</div></div></div><div class="rta">₦2,000</div></div>
+        </div>
+        <div class="card dcard mt2">
+          <h4 style="color:var(--white);margin-bottom:.7rem">📊 Your Airtime Spend</h4>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.875rem">
+            <div><div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:#27ae60">₦18,400</div><div style="font-size:.7rem;color:#6a9a78">This Month</div></div>
+            <div><div style="font-family:'Syne',sans-serif;font-size:1.3rem;font-weight:700;color:var(--gold)">₦552</div><div style="font-size:.7rem;color:#6a9a78">Cashback Earned</div></div>
+          </div>
+        </div>
+        <button class="btn btn-outline btn-full mt2" onclick="go('data')">Want Data Instead? →</button>
+        <button class="btn btn-outline btn-full mt1" onclick="go('home')" style="color:var(--muted);border-color:var(--border)">← Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ DATA ═══════════ -->
+<div id="page-data" class="page">
+  <div class="back-bar">
+    <button class="bk-btn" onclick="go('home')">← Home</button>
+    <div class="bk-title">📶 Buy Data</div>
+    <div class="bk-crumb">Home › Data</div>
+  </div>
+  <div class="phero">
+    <div class="stag" style="background:rgba(39,174,96,.2);color:#6fcf97">Data Bundles</div>
+    <h1>Buy Data Bundles</h1>
+    <p>Affordable data plans for all networks. Auto-renew available.</p>
+  </div>
+  <div class="inner">
+    <div class="fg mb2">
+      <div class="fl mb1">Choose Network</div>
+      <div class="pg" id="dt-nets">
+        <button class="pill active" onclick="pp(this,'dt-nets')">MTN</button>
+        <button class="pill" onclick="pp(this,'dt-nets')">Airtel</button>
+        <button class="pill" onclick="pp(this,'dt-nets')">Glo</button>
+        <button class="pill" onclick="pp(this,'dt-nets')">9mobile</button>
+      </div>
+    </div>
+    <div class="fg mb2" style="max-width:360px"><label class="fl">Phone Number</label><input class="fi" id="dt-ph" type="tel" placeholder="08012345678"/></div>
+    <div class="stag">Available Plans</div>
+    <div class="plg">
+      <div class="plc sel" id="dp1" onclick="pp2('dp1')">
+        <div class="plbdg">POPULAR</div>
+        <div class="plsz">1GB</div><div class="plval">30 Days</div><div class="plprice">₦350</div>
+        <ul class="plperks"><li>4G/5G Speed</li><li>Night Mode Bonus</li><li>Auto-Renew</li></ul>
+        <button class="btn btn-primary btn-sm btn-full" onclick="event.stopPropagation();buyDT('1GB','₦350')">Buy ₦350</button>
+      </div>
+      <div class="plc" id="dp2" onclick="pp2('dp2')">
+        <div class="plsz">2GB</div><div class="plval">30 Days</div><div class="plprice">₦600</div>
+        <ul class="plperks"><li>4G/5G Speed</li><li>Free WhatsApp</li><li>Auto-Renew</li></ul>
+        <button class="btn btn-outline btn-sm btn-full" onclick="event.stopPropagation();buyDT('2GB','₦600')">Buy ₦600</button>
+      </div>
+      <div class="plc" id="dp3" onclick="pp2('dp3')">
+        <div class="plbdg" style="background:var(--green);color:#fff">BEST VALUE</div>
+        <div class="plsz">5GB</div><div class="plval">30 Days</div><div class="plprice">₦1,200</div>
+        <ul class="plperks"><li>4G/5G Speed</li><li>WhatsApp + YouTube</li><li>Hotspot Sharing</li></ul>
+        <button class="btn btn-primary btn-sm btn-full" onclick="event.stopPropagation();buyDT('5GB','₦1,200')">Buy ₦1,200</button>
+      </div>
+      <div class="plc" id="dp4" onclick="pp2('dp4')">
+        <div class="plsz">10GB</div><div class="plval">30 Days</div><div class="plprice">₦2,500</div>
+        <ul class="plperks"><li>4G/5G Speed</li><li>All Social Media</li><li>Data Rollover</li></ul>
+        <button class="btn btn-outline btn-sm btn-full" onclick="event.stopPropagation();buyDT('10GB','₦2,500')">Buy ₦2,500</button>
+      </div>
+    </div>
+    <div class="card dcard mt3" style="display:flex;align-items:center;justify-content:space-between;gap:1.25rem;flex-wrap:wrap">
+      <div><h3 style="color:var(--white);margin-bottom:.35rem">📡 SME &amp; Reseller Plans</h3><p style="color:#a8c8b0;font-size:.82rem">Get wholesale data rates and profit reselling to others.</p></div>
+      <button class="btn btn-gold" onclick="ss('🤝','Welcome, Reseller!','Your reseller account is being set up. We\'ll send wholesale rates to your email within 2 hours.')">Join as Reseller →</button>
+    </div>
+    <button class="btn btn-outline mt2" onclick="go('home')" style="color:var(--muted);border-color:var(--border)">← Back to Home</button>
+  </div>
+</div>
+
+<!-- ═══════════ BILLS ═══════════ -->
+<div id="page-bills" class="page">
+  <div class="back-bar">
+    <button class="bk-btn" onclick="go('home')">← Home</button>
+    <div class="bk-title">🧾 Pay Bills</div>
+    <div class="bk-crumb">Home › Bills</div>
+  </div>
+  <div class="phero">
+    <div class="stag" style="background:rgba(39,174,96,.2);color:#6fcf97">Bills</div>
+    <h1>Pay Any Bill Instantly</h1>
+    <p>PHCN, DSTV, WAEC and 50+ billers settled in 30 seconds.</p>
+  </div>
+  <div class="inner">
+    <div class="fl mb1">Select Category</div>
+    <div class="bcats" id="bcats">
+      <div class="bcat active" onclick="pickBill(this,'Electricity')"><div class="bcati">⚡</div><div class="bcatn">Electricity</div></div>
+      <div class="bcat" onclick="pickBill(this,'Cable TV')"><div class="bcati">📺</div><div class="bcatn">Cable TV</div></div>
+      <div class="bcat" onclick="pickBill(this,'Education')"><div class="bcati">🎓</div><div class="bcatn">Education</div></div>
+      <div class="bcat" onclick="pickBill(this,'Water')"><div class="bcati">💧</div><div class="bcatn">Water</div></div>
+      <div class="bcat" onclick="pickBill(this,'Government')"><div class="bcati">🏛️</div><div class="bcatn">Government</div></div>
+      <div class="bcat" onclick="pickBill(this,'Insurance')"><div class="bcati">🏥</div><div class="bcatn">Insurance</div></div>
+    </div>
+    <div class="tcol">
+      <div class="fcard">
+        <div class="ftit" id="bftit">⚡ &nbsp;Electricity Payment</div>
+        <div class="fg"><label class="fl">Select Provider</label><select class="fsel" id="bprov"></select></div>
+        <div class="fg" id="bmtg">
+          <div class="fl">Meter Type</div>
+          <div class="pg" id="bmt">
+            <button class="pill active" onclick="pp(this,'bmt')">Prepaid</button>
+            <button class="pill" onclick="pp(this,'bmt')">Postpaid</button>
+          </div>
+        </div>
+        <div class="fg"><label class="fl" id="brlbl">Meter Number</label><input class="fi" id="bref" type="text" placeholder="Enter reference number"/></div>
+        <div class="fg"><label class="fl">Amount (₦)</label><input class="fi" id="bamt" type="number" placeholder="Minimum ₦1,000"/></div>
+        <div class="ib ib-g">🔍 Customer name auto-verifies after entering reference</div>
+        <button class="btn btn-primary btn-full" onclick="doBill()">Pay Bill Now →</button>
+      </div>
+      <div>
+        <div class="card card-hov mb2">
+          <h4 style="font-size:.87rem;margin-bottom:.8rem">🏆 Popular Billers</h4>
+          <div style="display:grid;gap:.65rem">
+            <div class="popbiller" onclick="pickBill(document.querySelectorAll('.bcat')[1],'Cable TV')">
+              <div style="width:32px;height:32px;border-radius:8px;background:var(--gold-l);display:flex;align-items:center;justify-content:center;font-size:.9rem">📺</div>
+              <div style="flex:1"><div style="font-size:.8rem;font-weight:600;color:var(--dark)">DSTV / GOtv</div><div style="font-size:.7rem;color:var(--muted)">Compact, Premium, Max</div></div>
+              <span style="color:var(--green);font-size:.85rem">→</span>
+            </div>
+            <div class="popbiller" onclick="pickBill(document.querySelectorAll('.bcat')[2],'Education')">
+              <div style="width:32px;height:32px;border-radius:8px;background:var(--green-l);display:flex;align-items:center;justify-content:center;font-size:.9rem">🎓</div>
+              <div style="flex:1"><div style="font-size:.8rem;font-weight:600;color:var(--dark)">WAEC / NECO / JAMB</div><div style="font-size:.7rem;color:var(--muted)">Scratch cards, results</div></div>
+              <span style="color:var(--green);font-size:.85rem">→</span>
+            </div>
+            <div class="popbiller" onclick="pickBill(document.querySelectorAll('.bcat')[4],'Government')">
+              <div style="width:32px;height:32px;border-radius:8px;background:#e8f4fd;display:flex;align-items:center;justify-content:center;font-size:.9rem">🏛️</div>
+              <div style="flex:1"><div style="font-size:.8rem;font-weight:600;color:var(--dark)">Lagos State (LIRS)</div><div style="font-size:.7rem;color:var(--muted)">Taxes, levies, fees</div></div>
+              <span style="color:var(--green);font-size:.85rem">→</span>
+            </div>
+            <div class="popbiller" onclick="pickBill(document.querySelectorAll('.bcat')[4],'Government')">
+              <div style="width:32px;height:32px;border-radius:8px;background:#fce8f3;display:flex;align-items:center;justify-content:center;font-size:.9rem">🪪</div>
+              <div style="flex:1"><div style="font-size:.8rem;font-weight:600;color:var(--dark)">NIN / CAC</div><div style="font-size:.7rem;color:var(--muted)">Identity & business filing</div></div>
+              <span style="color:var(--green);font-size:.85rem">→</span>
+            </div>
+          </div>
+        </div>
+        <div class="card dcard">
+          <h4 style="color:var(--white);margin-bottom:.55rem">⏱ Bills Paid This Month</h4>
+          <div style="font-family:'Syne',sans-serif;font-size:1.85rem;font-weight:800;color:#27ae60">₦47,800</div>
+          <div style="font-size:.72rem;color:#6a9a78;margin-top:2px">Across 12 transactions</div>
+          <div style="margin-top:.75rem;padding-top:.75rem;border-top:1px solid #1e3a28;font-size:.75rem;color:#6a9a78">Next: DSTV renews in 3 days</div>
+        </div>
+        <button class="btn btn-outline btn-full mt2" onclick="go('home')" style="color:var(--muted);border-color:var(--border)">← Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ SAVINGS ═══════════ -->
+<div id="page-savings" class="page">
+  <div class="back-bar">
+    <button class="bk-btn" onclick="go('home')">← Home</button>
+    <div class="bk-title">🏦 Savings</div>
+    <div class="bk-crumb">Home › Savings</div>
+  </div>
+  <div class="phero">
+    <div class="stag" style="background:rgba(39,174,96,.2);color:#6fcf97">Savings</div>
+    <h1>Grow Your Money</h1>
+    <p>Earn up to 16% per annum. Flexible and fixed savings for every goal.</p>
+  </div>
+  <div class="inner">
+    <div class="savg">
+      <div>
+        <div class="sovo mb2">
+          <div class="sbal">
+            <div class="sbll">TOTAL SAVINGS BALANCE</div>
+            <div class="sbla">₦284,750.00</div>
+            <div class="sbgr">↑ ₦12,840 interest earned this year</div>
+          </div>
+          <div class="ssgrid">
+            <div class="sst"><div class="sstv">₦120k</div><div class="sstl">Target Goal</div></div>
+            <div class="sst"><div class="sstv">16% p.a.</div><div class="sstl">Best Rate</div></div>
+            <div class="sst"><div class="sstv">3 Active</div><div class="sstl">Plans</div></div>
+            <div class="sst"><div class="sstv">₦1,240</div><div class="sstl">Today's Interest</div></div>
+          </div>
+        </div>
+        <div class="fcard">
+          <div class="ftit">➕ &nbsp;Open New Savings Plan</div>
+          <div class="fg"><label class="fl">Plan Type</label>
+            <select class="fsel" id="sv-type">
+              <option>FlexiSave — Withdraw anytime (10% p.a.)</option>
+              <option>LockSave 3 Months (13% p.a.)</option>
+              <option>LockSave 6 Months (14.5% p.a.)</option>
+              <option>LockSave 12 Months (16% p.a.)</option>
+              <option>Target Savings — Set a goal</option>
+              <option>Ajo — Group contributions</option>
+            </select>
+          </div>
+          <div class="fg"><label class="fl">Initial Deposit (₦)</label><input class="fi" id="sv-amt" type="number" placeholder="Minimum ₦5,000"/></div>
+          <div class="fg"><label class="fl">Auto-Save (Optional)</label>
+            <select class="fsel"><option>No auto-save</option><option>Daily — Set amount</option><option>Weekly — Set amount</option><option>Monthly — Set amount</option></select>
+          </div>
+          <button class="btn btn-primary btn-full" onclick="doSav()">Start Saving Now →</button>
+        </div>
+      </div>
+      <div>
+        <div class="fl mb1">Your Active Plans</div>
+        <div class="pll mb2">
+          <div class="spl"><div class="spico" style="background:var(--green-l)">🔓</div><div style="flex:1"><div class="spnm">FlexiSave</div><div class="spds">₦84,750 · Withdraw anytime</div></div><div><div class="sprt">10%</div><div class="sprll">per annum</div></div></div>
+          <div class="spl"><div class="spico" style="background:var(--gold-l)">🔒</div><div style="flex:1"><div class="spnm">LockSave 6M</div><div class="spds">₦150,000 · Matures Dec 2025</div></div><div><div class="sprt">14.5%</div><div class="sprll">per annum</div></div></div>
+          <div class="spl"><div class="spico" style="background:#e8f4fd">🎯</div><div style="flex:1"><div class="spnm">Target: New Car</div><div class="spds">₦50k of ₦120k · 41% done</div></div><div><div class="sprt">13%</div><div class="sprll">per annum</div></div></div>
+        </div>
+        <div class="card card-hov mb2">
+          <h4 style="font-size:.87rem;margin-bottom:.75rem">📈 Interest Projection (₦300k)</h4>
+          <div style="display:grid;gap:.55rem">
+            <div style="display:flex;justify-content:space-between;font-size:.8rem"><span style="color:var(--muted)">3 months (13%)</span><span style="font-weight:700;color:var(--green)">+₦9,750</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:.8rem"><span style="color:var(--muted)">6 months (14.5%)</span><span style="font-weight:700;color:var(--green)">+₦21,750</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:.8rem"><span style="color:var(--muted)">12 months (16%)</span><span style="font-weight:700;color:var(--green)">+₦48,000</span></div>
+          </div>
+        </div>
+        <div class="card" style="border-color:var(--gold);background:var(--gold-l)">
+          <h4 style="font-size:.87rem;margin-bottom:.35rem;color:var(--dark)">🤝 Ajo / Group Savings</h4>
+          <p style="font-size:.78rem;color:var(--muted);margin-bottom:.8rem">Create or join a digital Ajo group with friends, family or colleagues.</p>
+          <button class="btn btn-gold btn-sm" onclick="ss('🤝','Ajo Group Created!','Your group savings plan is live. Share the invite link with your members to get started.')">Start an Ajo Group</button>
+        </div>
+        <button class="btn btn-outline btn-full mt2" onclick="go('home')" style="color:var(--muted);border-color:var(--border)">← Back to Home</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ LOANS ═══════════ -->
+<div id="page-loans" class="page">
+  <div class="back-bar">
+    <button class="bk-btn" onclick="go('home')">← Home</button>
+    <div class="bk-title">💰 Loans</div>
+    <div class="bk-crumb">Home › Loans</div>
+  </div>
+  <div class="phero">
+    <div class="stag" style="background:rgba(39,174,96,.2);color:#6fcf97">Loans</div>
+    <h1>Quick Loans, No Wahala</h1>
+    <p>Up to ₦5,000,000 in minutes. No collateral. Pay back your way.</p>
+  </div>
+  <div class="inner">
+    <div class="lstats">
+      <div class="lsc"><div class="lsv">₦5M</div><div class="lsl">Max Loan</div></div>
+      <div class="lsc"><div class="lsv">2.5%</div><div class="lsl">Monthly Rate</div></div>
+      <div class="lsc"><div class="lsv">&lt;5 Mins</div><div class="lsl">Approval</div></div>
+    </div>
+    <div class="tcol">
+      <div class="lcalc">
+        <div class="lctit">🧮 Loan Calculator</div>
+        <div class="slg">
+          <div class="sll"><span>Loan Amount</span><strong id="lc-a">₦100,000</strong></div>
+          <input type="range" min="10000" max="5000000" step="10000" value="100000" id="lr-a" oninput="cl()"/>
+        </div>
+        <div class="slg">
+          <div class="sll"><span>Repayment Period</span><strong id="lc-d">6 Months</strong></div>
+          <input type="range" min="1" max="24" step="1" value="6" id="lr-d" oninput="cl()"/>
+        </div>
+        <div class="lres">
+          <div class="lri"><div class="lrv" id="lc-m">₦18,750</div><div class="lrl">Monthly Payment</div></div>
+          <div class="lri"><div class="lrv" id="lc-t">₦112,500</div><div class="lrl">Total Repayment</div></div>
+          <div class="lri"><div class="lrv" id="lc-i">₦12,500</div><div class="lrl">Total Interest</div></div>
+          <div class="lri"><div class="lrv">2.5%</div><div class="lrl">Monthly Rate</div></div>
+        </div>
+        <button class="btn btn-primary btn-full btn-lg mt2" onclick="doLoan()">Apply For This Loan →</button>
+        <p style="font-size:.7rem;color:var(--muted);text-align:center;margin-top:.55rem">Subject to credit checks. CBN licensed.</p>
+      </div>
+      <div class="fcard">
+        <div class="ftit">📋 Quick Application</div>
+        <div class="fg"><label class="fl">Full Name (as on BVN)</label><input class="fi" id="ln-nm" type="text" placeholder="e.g. Chukwuemeka Obi"/></div>
+        <div class="fg"><label class="fl">BVN Number</label><input class="fi" id="ln-bv" type="text" placeholder="11-digit BVN" maxlength="11"/></div>
+        <div class="fg"><label class="fl">Employment Status</label>
+          <select class="fsel"><option>Employed (Salary earner)</option><option>Self-employed</option><option>Civil servant</option><option>Student</option><option>Freelancer</option></select>
+        </div>
+        <div class="fg"><label class="fl">Monthly Income</label>
+          <select class="fsel"><option>Below ₦50,000</option><option>₦50k – ₦150k</option><option>₦150k – ₦500k</option><option>Above ₦500,000</option></select>
+        </div>
+        <div class="ib ib-g">✓ No collateral &nbsp;·&nbsp; ✓ Decision in 4 mins &nbsp;·&nbsp; ✓ Instant disbursement</div>
+        <button class="btn btn-outline btn-full" onclick="doCheck()">Check Eligibility →</button>
+      </div>
+    </div>
+    <div class="stag mt3 mb1">Loan Types</div>
+    <div class="ltypes">
+      <div class="ltc"><div class="ltci">⚡</div><div class="ltcn">Nano Loan</div><div class="ltcd">₦5,000 – ₦50,000. For emergencies. Repay in 30 days.</div><div class="ltcr">From 5% flat · No documents</div><button class="btn btn-outline btn-sm mt1" onclick="ss('⚡','Nano Loan Approved!','₦50,000 disbursed to your wallet instantly. Repay by '+fd(30)+'.')">Apply Now →</button></div>
+      <div class="ltc"><div class="ltci">💼</div><div class="ltcn">Business Loan</div><div class="ltcd">₦100k – ₦5M. Grow your business with flexible repayments.</div><div class="ltcr">From 2.5% monthly · Up to 24 months</div><button class="btn btn-outline btn-sm mt1" onclick="doLoan()">Apply Now →</button></div>
+      <div class="ltc"><div class="ltci">🎓</div><div class="ltcn">Student Loan</div><div class="ltcd">Cover school fees and accommodation. Repay after graduation.</div><div class="ltcr">1.5% monthly · Grace period available</div><button class="btn btn-outline btn-sm mt1" onclick="ss('🎓','Student Loan Approved!','Your student loan is approved. Funds will be disbursed within 30 minutes.')">Apply Now →</button></div>
+      <div class="ltc"><div class="ltci">🏠</div><div class="ltcn">Rent Loan</div><div class="ltcd">Pay your landlord now, repay monthly over 12 months.</div><div class="ltcr">2% monthly · Up to 12 months</div><button class="btn btn-outline btn-sm mt1" onclick="ss('🏠','Rent Loan Approved!','Your landlord will receive payment within 1 hour. Repay monthly.')">Apply Now →</button></div>
+    </div>
+    <button class="btn btn-outline mt3" onclick="go('home')" style="color:var(--muted);border-color:var(--border)">← Back to Home</button>
+  </div>
+</div>
+
+<style>
+.popbiller{display:flex;align-items:center;gap:9px;cursor:pointer;padding:.38rem;border-radius:8px;transition:background .15s}
+.popbiller:hover{background:var(--green-l)}
+.mt1{margin-top:.75rem}.mt2{margin-top:1.35rem}.mt3{margin-top:1.75rem}.mb1{margin-bottom:.75rem}.mb2{margin-bottom:1.35rem}
+</style>
+
+<script>
+// PAGE NAV
+function go(name){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('[id^="nl-"]').forEach(a=>a.classList.remove('anav'));
+  var pg=document.getElementById('page-'+name);
+  if(pg) pg.classList.add('active');
+  var nl=document.getElementById('nl-'+name);
+  if(nl) nl.classList.add('anav');
+  window.scrollTo({top:0,behavior:'smooth'});
+  cm();
+}
+
+// MOBILE MENU
+function toggleMenu(){
+  var m=document.getElementById('mobmenu'),h=document.getElementById('hbg');
+  m.classList.toggle('open'); h.classList.toggle('open');
+}
+function cm(){
+  document.getElementById('mobmenu').classList.remove('open');
+  document.getElementById('hbg').classList.remove('open');
+}
+
+// TOAST
+var tt;
+function toast(msg){
+  var t=document.getElementById('tst');
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(tt); tt=setTimeout(function(){t.classList.remove('show');},3000);
+}
+
+// SUCCESS
+function ss(icon,title,msg){
+  document.getElementById('sico').textContent=icon;
+  document.getElementById('stitle').textContent=title;
+  document.getElementById('smsg').textContent=msg;
+  document.getElementById('sov').classList.add('open');
+}
+function cs(){ document.getElementById('sov').classList.remove('open'); }
+
+// PILL TOGGLE
+function pp(btn,gid){
+  document.querySelectorAll('#'+gid+' .pill').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+}
+
+// AIRTIME
+function sa(amt,btn){
+  document.querySelectorAll('.ab').forEach(function(b){b.classList.remove('active');});
+  btn.classList.add('active');
+  document.getElementById('at-amt').value=amt;
+  document.getElementById('at-cb').textContent='₦'+(amt*0.03).toFixed(2);
+}
+function ucb(){
+  var v=parseFloat(document.getElementById('at-amt').value)||0;
+  document.getElementById('at-cb').textContent='₦'+(v*0.03).toFixed(2);
+}
+function doAT(){
+  var ph=document.getElementById('at-ph').value;
+  var amt=document.getElementById('at-amt').value;
+  var net=document.querySelector('#at-nets .pill.active');
+  var netName=net?net.textContent:'MTN';
+  if(!ph||ph.length<10){toast('⚠️ Enter a valid phone number');return;}
+  if(!amt||parseFloat(amt)<50){toast('⚠️ Enter an amount (minimum ₦50)');return;}
+  var cb=(parseFloat(amt)*0.03).toFixed(2);
+  ss('📱','Airtime Sent!',netName+' ₦'+Number(amt).toLocaleString()+' sent to '+ph+'. Cashback of ₦'+cb+' credited to your wallet instantly.');
+}
+
+// DATA
+function pp2(id){
+  document.querySelectorAll('.plc').forEach(function(c){c.classList.remove('sel');});
+  document.getElementById(id).classList.add('sel');
+}
+function buyDT(size,price){
+  var ph=document.getElementById('dt-ph').value;
+  var net=document.querySelector('#dt-nets .pill.active');
+  var netName=net?net.textContent:'MTN';
+  if(!ph||ph.length<10){toast('⚠️ Enter a valid phone number');return;}
+  ss('📶','Data Purchased!',netName+' '+size+' data ('+price+') activated on '+ph+'. Valid for 30 days. Enjoy!');
+}
+
+// BILLS
+var bproviders={
+  'Electricity':['EKEDC (Eko Electricity)','IKEDC (Ikeja Electric)','AEDC (Abuja Electricity)','PHEDC (Port Harcourt)','KEDCO (Kano Electricity)','EEDC (Enugu Electricity)','IBEDC (Ibadan Electricity)'],
+  'Cable TV':['DSTV','GOtv','Startimes','Canal+'],
+  'Education':['WAEC','NECO','JAMB (UTME)','NCDC','NUC'],
+  'Water':['Lagos Water Corp','Abuja GIS','Rivers BWSC','FCT Water Board'],
+  'Government':['LIRS (Lagos Revenue)','CAC Nigeria','NIN Registration','FRSC (Drivers Licence)'],
+  'Insurance':['AIICO Insurance','Leadway Assurance','AXA Mansard','Custodian Life']
+};
+var bicons={'Electricity':'⚡','Cable TV':'📺','Education':'🎓','Water':'💧','Government':'🏛️','Insurance':'🏥'};
+var blabels={'Electricity':'Meter Number','Cable TV':'Smartcard Number','Education':'Candidate Number','Water':'Account Number','Government':'Reference Number','Insurance':'Policy Number'};
+
+function pickBill(el,cat){
+  document.querySelectorAll('.bcat').forEach(function(c){c.classList.remove('active');});
+  el.classList.add('active');
+  document.getElementById('bftit').textContent=bicons[cat]+' \u00a0'+cat+' Payment';
+  var sel=document.getElementById('bprov');
+  sel.innerHTML=(bproviders[cat]||[]).map(function(p){return'<option>'+p+'</option>';}).join('');
+  document.getElementById('brlbl').textContent=blabels[cat]||'Reference Number';
+  document.getElementById('bref').placeholder='Enter '+(blabels[cat]||'reference').toLowerCase();
+  document.getElementById('bmtg').style.display=cat==='Electricity'?'':'none';
+}
+function doBill(){
+  var ref=document.getElementById('bref').value;
+  var amt=document.getElementById('bamt').value;
+  var cat=document.querySelector('.bcat.active .bcatn');
+  var catName=cat?cat.textContent:'Electricity';
+  var prov=document.getElementById('bprov').value;
+  if(!ref){toast('⚠️ Enter a reference number');return;}
+  if(!amt||parseFloat(amt)<100){toast('⚠️ Enter a valid amount');return;}
+  ss(bicons[catName]||'✅','Bill Paid!',prov+' — ₦'+Number(amt).toLocaleString()+' paid successfully. Receipt sent via SMS to your phone.');
+}
+
+// SAVINGS
+function doSav(){
+  var amt=document.getElementById('sv-amt').value;
+  var type=document.getElementById('sv-type').value;
+  if(!amt||parseFloat(amt)<5000){toast('⚠️ Minimum deposit is ₦5,000');return;}
+  var planName=type.split('—')[0].trim();
+  ss('🏦','Savings Plan Created!',planName+' started with ₦'+Number(amt).toLocaleString()+'. Your money is now growing. Interest credited daily!');
+}
+
+// LOANS
+function cl(){
+  var amt=parseInt(document.getElementById('lr-a').value);
+  var dur=parseInt(document.getElementById('lr-d').value);
+  var interest=amt*0.025*dur;
+  var total=amt+interest;
+  var monthly=total/dur;
+  document.getElementById('lc-a').textContent='₦'+amt.toLocaleString();
+  document.getElementById('lc-d').textContent=dur+(dur===1?' Month':' Months');
+  document.getElementById('lc-m').textContent='₦'+Math.round(monthly).toLocaleString();
+  document.getElementById('lc-t').textContent='₦'+Math.round(total).toLocaleString();
+  document.getElementById('lc-i').textContent='₦'+Math.round(interest).toLocaleString();
+}
+function doLoan(){
+  var amt=parseInt(document.getElementById('lr-a').value);
+  var dur=parseInt(document.getElementById('lr-d').value);
+  ss('🎉','Loan Approved!','₦'+amt.toLocaleString()+' approved and disbursed to your NairaSwift wallet. Repay over '+dur+' month'+(dur>1?'s':'')+' starting next month.');
+}
+function doCheck(){
+  var nm=document.getElementById('ln-nm').value;
+  var bv=document.getElementById('ln-bv').value;
+  if(!nm){toast('⚠️ Enter your full name');return;}
+  if(!bv||bv.length!==11){toast('⚠️ Enter a valid 11-digit BVN');return;}
+  ss('✅','You Are Eligible!','Great news, '+nm.split(' ')[0]+'! You qualify for up to ₦500,000. Use the calculator on the left to pick your amount and apply.');
+}
+function fd(days){
+  var d=new Date(); d.setDate(d.getDate()+days);
+  return d.toLocaleDateString('en-NG',{day:'numeric',month:'long',year:'numeric'});
+}
+
+// INIT
+cl();
+document.getElementById('bmtg').style.display='';
+// Populate default bill providers
+(function(){
+  var sel=document.getElementById('bprov');
+  sel.innerHTML=bproviders['Electricity'].map(function(p){return'<option>'+p+'</option>';}).join('');
+})();
+</script>
+</body>
+</html>

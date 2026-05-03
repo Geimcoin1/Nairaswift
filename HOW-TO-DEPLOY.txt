@@ -1,0 +1,121 @@
+═══════════════════════════════════════════════════════
+  🇳🇬  NairaSwift — HOW TO DEPLOY IN 5 MINUTES
+═══════════════════════════════════════════════════════
+
+This folder contains EVERYTHING. One deploy = full site + backend.
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OPTION 1: RENDER.COM (100% FREE, EASIEST)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Upload this folder to GitHub
+  - Go to github.com → sign up free
+  - Click "New Repository" → name it "nairaswift"
+  - Upload all the files in this folder
+
+Step 2: Deploy on Render
+  - Go to render.com → sign up free (use GitHub login)
+  - Click "New +" → "Web Service"
+  - Connect your GitHub "nairaswift" repo
+  - Fill in these settings:
+      Name:           nairaswift
+      Runtime:        Node
+      Build Command:  npm install
+      Start Command:  npm start
+  - Click "Create Web Service"
+  - Wait 2-3 minutes → your site is LIVE!
+
+Step 3: Add environment variables on Render
+  - In your Render dashboard → Environment tab
+  - Add these:
+      JWT_SECRET   →  (any long random text, e.g. nairaswift2025supersecret)
+      NODE_ENV     →  production
+
+  Your site URL will be: https://nairaswift.onrender.com
+  (or whatever name you chose)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OPTION 2: RAILWAY.APP (FREE, FASTEST)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Upload to GitHub (same as above)
+
+Step 2: Deploy on Railway
+  - Go to railway.app → sign up with GitHub
+  - Click "New Project" → "Deploy from GitHub repo"
+  - Select your nairaswift repo → click Deploy
+  - Railway auto-detects Node.js and deploys!
+
+Step 3: Add variables
+  - In Railway → Variables tab
+  - Add: JWT_SECRET = (any long text)
+  - Add: NODE_ENV = production
+
+  Your URL will be: https://nairaswift.up.railway.app
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  OPTION 3: RUN ON YOUR OWN COMPUTER (LOCAL)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Step 1: Install Node.js
+  - Go to nodejs.org
+  - Download and install the LTS version
+
+Step 2: Open Terminal (Command Prompt on Windows)
+  - Navigate to this folder:
+      cd path/to/this/folder
+
+Step 3: Install and run
+      npm install
+      npm start
+
+Step 4: Open your browser
+  - Go to: http://localhost:3000
+  - Your site is running!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  USING THE SITE (TEST MODE)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+1. Open your site URL
+2. Click "Login / Sign Up" → create a free account
+3. Your wallet starts at ₦0
+4. To add test money: click your balance in the nav
+   → click one of the test topup buttons (₦1k, ₦5k, ₦50k)
+5. Now you can buy airtime, data, pay bills, save, borrow!
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  ADD REAL PAYMENTS (OPTIONAL)
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+To accept real money (Paystack):
+1. Sign up at paystack.com (free)
+2. Get your secret key from the dashboard
+3. Add to your environment variables:
+   PAYSTACK_SECRET_KEY = sk_live_your_key_here
+
+To send real airtime/data/bills (VTPass):
+1. Sign up at vtpass.com (free sandbox)
+2. Get your API keys
+3. Add to environment variables:
+   VTPASS_API_KEY = your_key
+   VTPASS_BASE_URL = https://vtpass.com/api  (production)
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+  FILES IN THIS FOLDER
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+  server.js       ← The entire backend (all APIs)
+  package.json    ← Dependencies list
+  .env            ← Configuration (edit this)
+  public/
+    index.html    ← The entire frontend website
+
+That's it. 4 files. One deployment. Full fintech app.
+
+═══════════════════════════════════════════════════════
+  Need help? The API runs at: /api/health
+  All data is stored in memory (resets on restart)
+  For permanent storage, add a free database at
+  supabase.com or planetscale.com
+═══════════════════════════════════════════════════════
